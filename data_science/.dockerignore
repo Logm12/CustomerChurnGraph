@@ -1,0 +1,11 @@
+# Data Science .dockerignore
+__pycache__/
+*.py[cod]
+*.log
+.env
+.venv/
+venv/
+data/*.parquet
+data/*.csv
+outputs/
+.ipynb_checkpoints/

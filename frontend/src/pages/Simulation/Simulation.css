@@ -1,0 +1,50 @@
+.simulation-container {
+    padding: 24px;
+}
+
+.control-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 12px;
+}
+
+.control-card .ant-card-head {
+    border-bottom: 1px solid #303030;
+}
+
+.chart-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.chart-card .ant-card-head {
+    border-bottom: 1px solid #303030;
+}
+
+.ant-slider-mark-text {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.ant-radio-button-wrapper {
+    background: #252525;
+    border-color: #404040;
+}
+
+.ant-radio-button-wrapper:hover {
+    color: #1890ff;
+}
+
+.ant-radio-button-wrapper-checked {
+    background: #1890ff !important;
+    border-color: #1890ff !important;
+}
+
+.best-scenario-row {
+    background: rgba(82, 196, 26, 0.1) !important;
+}
+
+.best-scenario-row td {
+    background: transparent !important;
+}

@@ -1,0 +1,73 @@
+.customers-container {
+    padding: 24px;
+}
+
+.segment-stat-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 12px;
+}
+
+.segment-stat-card:hover {
+    border-color: #404040;
+}
+
+.filter-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 12px;
+}
+
+.table-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 12px;
+}
+
+.table-card .ant-table {
+    background: transparent;
+}
+
+.table-card .ant-table-thead>tr>th {
+    background: #252525 !important;
+    color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid #404040;
+}
+
+.table-card .ant-table-tbody>tr>td {
+    background: transparent;
+    border-bottom: 1px solid #303030;
+}
+
+.table-card .ant-table-tbody>tr:hover>td {
+    background: rgba(24, 144, 255, 0.1) !important;
+}
+
+.table-card .ant-pagination {
+    margin-top: 16px;
+}
+
+.customer-detail {
+    padding: 16px 0;
+}
+
+.ant-modal-content {
+    background: #1a1a1a;
+}
+
+.ant-modal-header {
+    background: #1a1a1a;
+    border-bottom: 1px solid #303030;
+}
+
+.ant-modal-title {
+    color: #fff;
+}
+
+.ant-descriptions-bordered .ant-descriptions-item-label {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.ant-descriptions-bordered .ant-descriptions-item-content {
+    color: rgba(255, 255, 255, 0.85);
+}

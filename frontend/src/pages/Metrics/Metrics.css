@@ -1,0 +1,88 @@
+.metrics-container {
+    padding: 24px;
+}
+
+.status-bar {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.metric-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.metric-card-primary {
+    border-top: 3px solid #52c41a;
+}
+
+.metric-card-blue {
+    border-top: 3px solid #1890ff;
+}
+
+.metric-card-green {
+    border-top: 3px solid #52c41a;
+}
+
+.metric-card-cyan {
+    border-top: 3px solid #13c2c2;
+}
+
+.chart-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 12px;
+}
+
+.chart-card .ant-card-head {
+    border-bottom: 1px solid #303030;
+}
+
+.detail-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.detail-card .ant-card-head {
+    border-bottom: 1px solid #303030;
+}
+
+.detail-card .ant-table {
+    background: transparent;
+}
+
+.detail-card .ant-table-thead>tr>th {
+    background: #252525 !important;
+    color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid #404040;
+}
+
+.detail-card .ant-table-tbody>tr>td {
+    background: transparent;
+    border-bottom: 1px solid #303030;
+}
+
+.detail-card .ant-table-tbody>tr:hover>td {
+    background: rgba(24, 144, 255, 0.1) !important;
+}
+
+@keyframes pulse-green {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.live-indicator {
+    animation: pulse-green 2s infinite;
+}

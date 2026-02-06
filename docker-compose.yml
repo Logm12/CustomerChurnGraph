@@ -1,0 +1,108 @@
+# Docker Compose for Customer Retention Command Center
+# Version: Latest (Compose Specification)
+
+services:
+  # Frontend - React Dashboard
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: retention_frontend
+    ports:
+      - "3100:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - retention_network
+    restart: unless-stopped
+    labels:
+      - "app=retention-cc"
+      - "component=frontend"
+
+  # Backend - FastAPI
+  backend:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    container_name: retention_backend
+    ports:
+      - "8100:8100"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MODELS_DIR=/app/models
+      - LOG_LEVEL=INFO
+      - MLFLOW_TRACKING_URI=http://mlflow:5001
+    volumes:
+      - ./data_science/models:/app/models:rw
+      - ./data_science/outputs:/app/outputs:rw
+      - ./backend/app:/app/app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - retention_network
+    restart: unless-stopped
+    labels:
+      - "app=retention-cc"
+      - "component=backend"
+    depends_on:
+      - mlflow
+
+  # MLflow Tracking Server
+  mlflow:
+    build:
+      context: ./mlflow
+      dockerfile: Dockerfile
+    container_name: retention_mlflow
+    ports:
+      - "5001:5001"
+    volumes:
+      - mlflow_db:/app
+      - mlflow_artifacts:/mlflow-artifacts
+    networks:
+      - retention_network
+    restart: unless-stopped
+    labels:
+      - "app=retention-cc"
+      - "component=mlflow"
+
+  # Data Science - Model Training (optional, run manually)
+  data_science:
+    build:
+      context: ./data_science
+      dockerfile: Dockerfile
+    container_name: retention_data_science
+    volumes:
+      - ./data_science/data:/app/data
+      - ./data_science/models:/app/models:rw
+      - ./data_science/outputs:/app/outputs:rw
+      - ./data_science/src:/app/src
+      - ./data_science/run_pipeline.py:/app/run_pipeline.py
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MLFLOW_TRACKING_URI=http://mlflow:5001
+    depends_on:
+      - mlflow
+    profiles:
+      - training  # Only run when explicitly requested
+    networks:
+      - retention_network
+    labels:
+      - "app=retention-cc"
+      - "component=data-science"
+
+networks:
+  retention_network:
+    driver: bridge
+    name: retention_network
+
+# Named volumes for data persistence
+volumes:
+  model_data:
+    name: retention_models
+  mlflow_db:
+  mlflow_artifacts:

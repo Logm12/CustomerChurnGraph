@@ -1,0 +1,47 @@
+.settings-container {
+    padding: 24px;
+}
+
+.settings-card {
+    background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+    border: 1px solid #303030;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.settings-card .ant-card-head {
+    border-bottom: 1px solid #303030;
+}
+
+.save-bar {
+    position: fixed;
+    bottom: 0;
+    left: 200px;
+    right: 0;
+    padding: 16px 24px;
+    background: linear-gradient(180deg, transparent 0%, #1a1a1a 20%);
+    display: flex;
+    justify-content: flex-end;
+    z-index: 100;
+}
+
+.ant-descriptions-item-label {
+    color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.ant-descriptions-item-content {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.ant-alert-info {
+    background: rgba(24, 144, 255, 0.1);
+    border-color: rgba(24, 144, 255, 0.3);
+}
+
+.ant-alert-message {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.ant-alert-description {
+    color: rgba(255, 255, 255, 0.65);
+}

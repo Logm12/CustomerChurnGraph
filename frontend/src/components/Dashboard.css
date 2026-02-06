@@ -1,0 +1,119 @@
+.dashboard-container {
+  padding: 24px;
+}
+
+.stat-card {
+  background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+  border: 1px solid #303030;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.stat-card-blue {
+  border-top: 3px solid #1890ff;
+}
+
+.stat-card-green {
+  border-top: 3px solid #52c41a;
+}
+
+.stat-card-gold {
+  border-top: 3px solid #faad14;
+}
+
+.stat-card-cyan {
+  border-top: 3px solid #13c2c2;
+}
+
+.chart-card {
+  background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+  border: 1px solid #303030;
+  border-radius: 12px;
+  height: 100%;
+}
+
+.chart-card .ant-card-head {
+  border-bottom: 1px solid #303030;
+}
+
+.simulation-card {
+  background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+  border: 1px solid #303030;
+  border-radius: 12px;
+}
+
+.simulation-card .ant-card-head {
+  border-bottom: 1px solid #303030;
+}
+
+.simulation-card .ant-slider-rail {
+  background: #303030;
+}
+
+.simulation-card .ant-slider-track {
+  background: linear-gradient(90deg, #1890ff, #52c41a);
+}
+
+.simulation-card .ant-slider-handle {
+  border-color: #1890ff;
+}
+
+.segment-card {
+  background: linear-gradient(145deg, #1a1a1a 0%, #252525 100%);
+  border: 1px solid #303030;
+  border-radius: 12px;
+  height: 100%;
+}
+
+.segment-card:hover {
+  border-color: #404040;
+}
+
+/* Ant Design overrides for dark theme */
+.ant-card {
+  background: transparent;
+}
+
+.ant-card-body {
+  padding: 20px;
+}
+
+.ant-statistic-title {
+  font-size: 13px;
+}
+
+.ant-statistic-content {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.ant-input-number {
+  background: #1a1a1a;
+  border-color: #303030;
+}
+
+.ant-input-number:hover {
+  border-color: #1890ff;
+}
+
+.ant-slider-mark-text {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.loading-pulse {
+  animation: pulse 1.5s infinite;
+}
